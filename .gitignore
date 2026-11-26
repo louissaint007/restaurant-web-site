@@ -1,0 +1,14 @@
+# Dépendances et fichiers locaux
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Ancien visuel vidéo inutilisé (conservé localement)
+assets/assembled-dish-transparent.webm
+assets/assembled-dish-transparent-poster.webp
+assets/assembled-dish-transparent.webp

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8f3529">
+  <meta name="description" content="Découvrez la carte du Comptoir.">
+  <title>Le Comptoir — La carte</title>
+  <style>
+    :root{--navy:#8f3529;--navy-soft:#a94b31;--paper:#fffaf4;--blue:#f2e6d9;--dish-backdrop:#dce2d1;--ink:#34231f;--muted:#826c65;--copper:#d96d32;--line:#ead9cc;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;background:#f2e6d9;color:var(--ink);font-family:var(--sans)}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer} [hidden]{display:none!important}
+    :focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+    .shell{max-width:1240px;min-height:calc(100vh - 44px);margin:22px auto;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 20px 55px #713b251c}
+    .header{height:72px;padding:0 clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .logo{display:flex;align-items:center;gap:11px;font:600 19px var(--serif);letter-spacing:.02em}.logo-mark{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font:italic 23px var(--serif)}
+    .nav{display:flex;gap:30px;color:#745e56;font-size:13px;font-weight:600}.nav a:hover{color:var(--copper)}.header-label{font-size:11px;color:#927c72;letter-spacing:.12em;text-transform:uppercase}
+    main{max-width:1090px;margin:auto;padding:28px 30px 64px}
+    .menu-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}.eyebrow{display:block;color:var(--copper);font-size:11px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}.menu-heading h1{font:normal clamp(30px,4vw,42px)/1.1 var(--serif);letter-spacing:-.7px;margin:7px 0 0}.search{height:45px;width:min(280px,38vw);display:flex;align-items:center;gap:10px;padding:0 13px;background:#fbf5ee;border:1px solid var(--line);border-radius:8px}.search svg{width:18px;stroke:#8b756b;flex:none}.search input{width:100%;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink)}
+    .day-feature{--dish-size:410px;--blue-base-lift:145px;position:relative;min-height:370px;margin:0 0 0;background:transparent;border-radius:14px;color:#fff;display:grid;grid-template-columns:1fr 46%;align-items:center;overflow:visible}.day-feature::before{content:"";position:absolute;z-index:0;inset:0 0 var(--blue-base-lift);border-radius:14px;background:var(--navy);pointer-events:none}
+    .day-copy{padding:30px 42px;z-index:2}.day-copy .eyebrow{color:#ffc18f}.day-copy h2{font:normal clamp(27px,3.7vw,39px)/1.12 var(--serif);margin:11px 0 8px}.day-copy p{max-width:405px;margin:0;color:#f1d8c8;font-size:14px;line-height:1.65}.day-copy small{display:block;margin-top:17px;color:#f6cdb0;font-size:12px;letter-spacing:.04em}
+    .day-art{position:relative;z-index:3;height:calc(var(--dish-size) + 40px);display:grid;place-items:center;overflow:visible}
+    .burger-stack{display:flex;width:min(100%,330px);flex-direction:column;align-items:center;margin:auto}.burger-stage{position:relative;width:100%;aspect-ratio:9/10;isolation:isolate}.burger-stage canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}.burger-name{margin-top:-30px;color:var(--navy);font:600 18px/1.2 var(--serif);letter-spacing:.03em}
+    .category-bar{position:relative;min-height:79px;padding:16px 22px 14px 30px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);background:#f8efe6;border-radius:0 0 14px 14px}.category-label{position:relative;z-index:4;margin-right:8px;color:#806b61;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.tab{position:relative;z-index:4;padding:10px 18px;border:1px solid #e7d6c9;border-radius:999px;background:#fff;color:#624b43;font-size:13px;font-weight:700;transition:background .2s,color .2s,border-color .2s,transform .2s}.tab:hover{transform:translateY(-1px);border-color:#d7a989}.tab[aria-pressed=true]{color:#fff;background:var(--navy);border-color:var(--navy)}
+    .results{padding:32px 2px 0}.results-head{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:16px}.results-head h2{font:normal 27px var(--serif);margin:0}.results-head p{margin:0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{position:relative;overflow:visible;background:#fff;border:1px solid var(--line);border-radius:12px;transition:transform .22s,box-shadow .22s}.card:hover{z-index:2;transform:translateY(-3px);box-shadow:0 12px 26px #713b2512}.menu-choice{display:flex;width:100%;height:100%;flex-direction:column;padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink);text-align:left;overflow:visible}.menu-choice:focus-visible{outline:3px solid var(--copper);outline-offset:2px}.visual{position:relative;z-index:1;flex:none;height:190px;width:100%;margin-bottom:0;overflow:visible;background:transparent}.visual:has(img:not(.cutout)){background:#f7eee5}.visual:has(img.cutout){background:var(--dish-backdrop);border-bottom:1px solid var(--line)}.visual img{display:block;width:100%;height:100%;padding:10px;object-fit:contain;transition:transform .25s}.visual img.cutout{position:absolute;z-index:1;top:32px;left:-6%;width:112%;height:220px;max-width:none;max-height:calc(100% + 30px);padding:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 10px #39251d42)}.menu-choice:hover .visual img.cutout{transform:scale(1.035) translateY(5px)}.menu-choice:has(img.cutout) .menu-choice-name{margin-top:80px;padding-top:16px;border-top:0}.menu-choice-name{position:relative;z-index:0;display:block;min-height:64px;padding:16px 15px 15px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;background:#fff;font:normal 21px/1.2 var(--serif)}.empty{margin:0;padding:26px 10px;text-align:center;color:#786b64;font-size:14px}
+    .lower{display:grid;grid-template-columns:1fr;gap:16px;margin-top:38px}.panel{padding:23px 25px;border-radius:12px;background:#f7eee5}.panel:last-child{background:#f2e4d6}.panel h2{font:normal 25px var(--serif);margin:8px 0}.panel p{font-size:14px;line-height:1.65;color:#786c66;margin:0;max-width:400px}.panel a{display:inline-block;margin-top:14px;border-bottom:1px solid #c8a995;padding-bottom:3px;font-size:13px;font-weight:700}
+    .footer{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:#927c72;font-size:12px}
+    .share-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #dfc8b8;border-radius:999px;background:#fff;color:var(--navy);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}.share-button:hover{transform:translateY(-1px);border-color:var(--copper);background:#fff4ea}.share-button svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.header-share{margin-left:auto}.day-actions{display:flex;gap:8px;margin-top:15px}.day-share{margin-top:0;border-color:#f0b18b;background:#a9432d;color:#fff}.day-share:hover{background:#8f3529}.day-actions .card-like{border-color:#f0b18b;background:transparent;color:#fff}.day-actions .card-like[aria-pressed="true"]{background:#fff;color:#a9432d}.card-actions{display:flex;justify-content:space-between;gap:8px;padding:0 10px 10px;background:#fff;border-radius:0 0 12px 12px}.card-share,.card-like{padding:7px 10px;font-size:12px}.card-like{border-color:#ead8ce;color:#8f3529}.card-like[aria-pressed="true"]{border-color:#a9432d;background:#a9432d;color:#fff}.card-like svg{fill:none}.card-like[aria-pressed="true"] svg{fill:currentColor}.discover-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}.discover-heading h2{margin-bottom:0}.discover-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:19px}.discover-card{padding:19px 20px;border:1px solid var(--line);border-radius:10px;background:#fffaf4}.discover-card h3{margin:8px 0;font:normal 22px var(--serif)}.discover-card p{max-width:520px}.discover-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px}.discover-actions a{margin-top:12px}.section-share{padding:8px 11px;font-size:12px}.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.share-status{position:fixed;z-index:20;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:12px 17px;border-radius:10px;background:var(--ink);color:white;font-size:14px;box-shadow:0 8px 24px #28161240}.share-status[hidden]{display:none}
+    .card{align-self:start;width:100%}.menu-choice{height:auto}.card-actions{padding-top:4px}
+    .mobile-nav{display:none}dialog{width:min(420px,calc(100% - 32px));border:0;border-radius:14px;padding:28px;color:var(--ink);box-shadow:0 24px 80px #28161266}dialog::backdrop{background:#281612bb}dialog h2{font:normal 29px var(--serif);margin:13px 0 8px}.dialog-image{display:block;width:100%;height:min(48vh,340px);object-fit:contain;padding:8px;border-radius:10px;background:#f7eee5}dialog p{color:#6c5046;font-size:15px;line-height:1.65;white-space:pre-line}.dialog-price{display:table;margin:10px 0 0;padding:9px 14px;border:1px solid #edc6ad;border-radius:999px;background:#fff0e5;color:#8f3529;font-size:17px;font-weight:800;letter-spacing:.01em}.pizza-submenu{margin:16px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fffaf4}.pizza-submenu h3{margin:0;font:normal 20px var(--serif)}.pizza-submenu .pizza-hint{margin:3px 0 12px;font-size:11px;color:var(--muted)}.pizza-options{display:grid;gap:7px}.pizza-option{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);text-align:left;font-size:13px}.pizza-option:hover,.pizza-option[aria-pressed=true]{border-color:var(--copper);background:#fff1e5}.pizza-option-image{flex:none;width:58px;height:48px;object-fit:contain}.pizza-option-name{flex:1}.pizza-option strong{white-space:nowrap;color:var(--navy)}.close{float:right;width:36px;height:36px;border:0;border-radius:50%;background:#f4e9df;font-size:21px}.ok{border:0;border-radius:8px;background:var(--navy);color:white;padding:11px 18px;font-weight:700}
+    @media(max-width:700px){body{background:var(--paper)}.shell{min-height:100vh;margin:0;border-radius:0;box-shadow:none}.header{height:64px;padding:0 20px}.nav,.header-label{display:none}.header-share{margin-left:auto}main{padding:20px 17px 110px}.menu-heading{align-items:stretch;flex-direction:column;gap:15px;margin-bottom:15px}.menu-heading h1{font-size:34px}.search{width:100%}.day-feature{--dish-size:270px;--blue-base-lift:120px;min-height:0;grid-template-columns:1fr;grid-template-rows:auto calc(var(--dish-size) + 80px);border-radius:12px}.day-feature::before{border-radius:12px}.day-copy{padding:24px 19px 0}.day-copy h2{font-size:25px}.day-copy p{font-size:13px}.day-copy small{font-size:11px}.day-art{height:calc(var(--dish-size) + 80px)}.burger-stage{width:min(250px,76vw)}.category-bar{min-height:69px;padding:14px 13px;gap:7px;overflow-x:auto;border-radius:0 0 12px 12px}.category-label{display:none}.tab{flex:1;padding:10px 12px;font-size:12px;white-space:nowrap}.results{padding-top:27px}.results-head{align-items:flex-end}.results-head h2{font-size:25px}.results-head p{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.visual{height:145px}.visual img{padding:7px}.card-actions{gap:5px;padding:0 6px 9px}.card-share,.card-like{gap:5px;padding:6px 7px;font-size:11px}.card-share svg,.card-like svg{width:15px;height:15px}.visual img.cutout{top:24px;left:-6%;width:112%;height:180px;max-height:calc(100% + 35px);padding:0}.menu-choice:hover .visual img.cutout{transform:scale(1.025) translateY(3px)}.menu-choice:has(img.cutout) .menu-choice-name{margin-top:78px;padding-top:15px;border-top:0}.menu-choice-name{min-height:60px;padding:15px 11px 13px;font-size:18px}.lower{grid-template-columns:1fr;gap:12px;margin-top:30px}.panel{padding:20px}.discover-grid{grid-template-columns:1fr;gap:10px}.discover-card{padding:17px}.dialog-actions{align-items:stretch;flex-direction:column}.dialog-actions .share-button,.dialog-actions .ok{width:100%}.share-status{bottom:88px}.footer{flex-wrap:wrap;margin-top:25px}.mobile-nav{position:fixed;z-index:8;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));border-radius:15px;background:var(--navy);color:#f7e7dc;box-shadow:0 9px 28px #713b2550}.mobile-nav a{min-width:62px;text-align:center;font-size:10px;font-weight:650}.mobile-nav svg{display:block;width:18px;height:18px;margin:0 auto 4px;stroke:currentColor}}
+    @media(max-width:370px){main{padding-left:13px;padding-right:13px}.day-feature{--dish-size:245px;grid-template-rows:auto calc(var(--dish-size) + 65px)}.day-copy{padding:20px 14px 0}.day-copy h2{font-size:23px}.day-art{height:calc(var(--dish-size) + 65px)}.burger-stage{width:min(210px,80vw)}.category-bar{gap:5px}.tab{padding:9px 10px}.visual{height:130px}.menu-choice-name{min-height:56px;padding:9px 9px 12px;font-size:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="shell" id="accueil">
+    <header class="header">
+      <a class="logo" href="#accueil"><span class="logo-mark" aria-hidden="true">c</span><span data-restaurant-name></span></a>
+      <nav class="nav" aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#menu">La carte</a><a href="#decouvrir">À découvrir</a><a href="#infos">Informations</a></nav>
+      <button class="share-button header-share" type="button" data-share-page aria-label="Partager le menu du Comptoir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Partager</span></button>
+    </header>
+    <main id="menu">
+      <section class="menu-heading" aria-labelledby="page-title">
+        <div><span class="eyebrow">La carte</span><h1 id="page-title">Qu’est-ce qui vous ferait plaisir ?</h1></div>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Rechercher dans la carte" aria-label="Rechercher dans la carte"></label>
+      </section>
+      <section class="day-feature" id="plat-du-jour" aria-labelledby="day-title">
+        <div class="day-copy"><span class="eyebrow">À l’honneur aujourd’hui</span><h2 id="day-title">Le plat du jour</h2><button class="share-button day-share" type="button" data-share-day aria-label="Partager le plat du jour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Partager</span></button></div>
+        <div class="day-art">
+          <div class="burger-stack"><div class="burger-stage"><canvas data-burger-assembly width="1280" height="1600" role="img" aria-label="Le burger se forme à partir de ses six ingrédients, de la vue éclatée au burger assemblé."></canvas></div><span class="burger-name" data-burger-name hidden>Burger du jour</span></div>
+        </div>
+      </section>
+      <nav class="category-bar" aria-label="Filtrer la carte"><span class="category-label">Parcourir</span><button class="tab" data-filter="tout" aria-pressed="true">Tout voir</button><button class="tab" data-filter="plats" aria-pressed="false">Plats</button><button class="tab" data-filter="patisseries" aria-pressed="false">Pâtisseries</button><button class="tab" data-filter="desserts" aria-pressed="false">Desserts</button></nav>
+      <section class="results" aria-labelledby="results-title"><div class="results-head"><h2 id="results-title">La carte</h2><p>Nos plats et douceurs</p></div>
+        <div class="grid">
+          <article class="card" data-category="plats" data-name="assiette poulet creole croustillant">
+            <button class="menu-choice" type="button" data-title="Assiette créole au poulet croustillant" data-description="Poulet croustillant, servi avec ses accompagnements." data-price="650" data-category-label="Plat" data-image="assets/menu/assiette-poulet.webp" aria-label="Afficher la photo et les détails de Assiette créole au poulet croustillant">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/assiette-poulet.webp" alt=""></span><span class="menu-choice-name">Assiette créole au poulet croustillant</span>
+            </button>
+          </article>
+          <article class="card" data-category="plats" data-name="assiette haitienne riz porc bananes pesees">
+            <button class="menu-choice" type="button" data-title="Assiette haïtienne porc et bananes pesées" data-description="Riz, porc et bananes pesées, avec une sauce à côté." data-price="750" data-category-label="Plat" data-image="assets/menu/assiette-porc.webp" aria-label="Afficher la photo et les détails de Assiette haïtienne porc et bananes pesées">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/assiette-porc.webp" alt=""></span><span class="menu-choice-name">Assiette haïtienne porc et bananes pesées</span>
+            </button>
+          </article>
+          <article class="card" data-category="plats" data-name="the golden catch poisson grille">
+            <button class="menu-choice" type="button" data-title="The Golden Catch" data-description="Un plat de poisson grillé présenté avec ses accompagnements." data-price="1 200" data-category-label="Plat" data-image="assets/menu/golden-catch-cutout.png" aria-label="Afficher la photo et les détails de The Golden Catch">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/golden-catch-cutout.png" alt=""></span><span class="menu-choice-name">The Golden Catch</span>
+            </button>
+          </article>
+          <article class="card" data-category="plats" data-name="fattah riz viande">
+            <button class="menu-choice" type="button" data-title="Fattah de riz" data-description="Riz garni de morceaux de viande et d’herbes." data-price="700" data-category-label="Plat" data-image="assets/menu/rice-fattah-cutout.png" aria-label="Afficher la photo et les détails de Fattah de riz">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/rice-fattah-cutout.png" alt=""></span><span class="menu-choice-name">Fattah de riz</span>
+            </button>
+          </article>
+          <article class="card" data-category="plats" data-name="pizza pepperoni fromage">
+            <button class="menu-choice" type="button" data-title="Pizza au pepperoni" data-description="Pizza au pepperoni." data-price="850" data-category-label="Plat" data-image="assets/menu/pizza-cutout.png" data-pizza="true" aria-label="Afficher la photo et les détails de Pizza au pepperoni et ses variantes">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/pizza-cutout.png" alt=""></span><span class="menu-choice-name">Pizza au pepperoni</span>
+            </button>
+          </article>
+          <article class="card" data-category="patisseries" data-name="croissant sale garni">
+            <button class="menu-choice" type="button" data-title="Croissant salé" data-description="Un croissant garni pour une pause salée." data-price="250" data-category-label="Pâtisserie" data-image="assets/menu/croissant-sale.webp" aria-label="Afficher la photo et les détails de Croissant salé">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/croissant-sale.webp" alt=""></span><span class="menu-choice-name">Croissant salé</span>
+            </button>
+          </article>
+          <article class="card" data-category="patisseries" data-name="pain chocolat feuillete">
+            <button class="menu-choice" type="button" data-title="Pain au chocolat" data-description="Un pain au chocolat feuilleté et doré." data-price="225" data-category-label="Pâtisserie" data-image="assets/menu/pain-chocolat.webp" aria-label="Afficher la photo et les détails de Pain au chocolat">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/pain-chocolat.webp" alt=""></span><span class="menu-choice-name">Pain au chocolat</span>
+            </button>
+          </article>
+          <article class="card" data-category="patisseries" data-name="paris brest amandes">
+            <button class="menu-choice" type="button" data-title="Paris-Brest aux amandes" data-description="Un Paris-Brest individuel garni de crème et d’amandes." data-price="350" data-category-label="Pâtisserie" data-image="assets/menu/paris-brest.webp" aria-label="Afficher la photo et les détails de Paris-Brest aux amandes">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/paris-brest.webp" alt=""></span><span class="menu-choice-name">Paris-Brest aux amandes</span>
+            </button>
+          </article>
+          <article class="card" data-category="patisseries" data-name="mille feuille vanille chocolat">
+            <button class="menu-choice" type="button" data-title="Mille-feuille vanillé" data-description="Un mille-feuille à la vanille, décoré d’un glaçage chocolaté." data-price="325" data-category-label="Pâtisserie" data-image="assets/menu/mille-feuille.webp" aria-label="Afficher la photo et les détails de Mille-feuille vanillé">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/mille-feuille.webp" alt=""></span><span class="menu-choice-name">Mille-feuille vanillé</span>
+            </button>
+          </article>
+          <article class="card" data-category="desserts" data-name="beignet sucre glace">
+            <button class="menu-choice" type="button" data-title="Beignet sucré" data-description="Un beignet sucré recouvert de sucre glace." data-price="125" data-category-label="Dessert" data-image="assets/menu/beignet.webp" aria-label="Afficher la photo et les détails de Beignet sucré">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/beignet.webp" alt=""></span><span class="menu-choice-name">Beignet sucré</span>
+            </button>
+          </article>
+          <article class="card" data-category="desserts" data-name="chou creme vanille">
+            <button class="menu-choice" type="button" data-title="Chou à la crème vanille" data-description="Un chou doré garni de crème à la vanille." data-price="225" data-category-label="Dessert" data-image="assets/menu/chou-vanille.webp" aria-label="Afficher la photo et les détails de Chou à la crème vanille">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/chou-vanille.webp" alt=""></span><span class="menu-choice-name">Chou à la crème vanille</span>
+            </button>
+          </article>
+          <article class="card" data-category="desserts" data-name="roule cannelle glacage">
+            <button class="menu-choice" type="button" data-title="Roulé à la cannelle" data-description="Un roulé à la cannelle nappé de glaçage." data-price="200" data-category-label="Dessert" data-image="assets/menu/roule-cannelle.webp" aria-label="Afficher la photo et les détails de Roulé à la cannelle">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/roule-cannelle.webp" alt=""></span><span class="menu-choice-name">Roulé à la cannelle</span>
+            </button>
+          </article>
+          <article class="card" data-category="desserts" data-name="tartelette citron meringue">
+            <button class="menu-choice" type="button" data-title="Tartelette citron meringuée" data-description="Une tartelette au citron surmontée de meringue." data-price="275" data-category-label="Dessert" data-image="assets/menu/tarte-citron.webp" aria-label="Afficher la photo et les détails de Tartelette citron meringuée">
+              <span class="visual"><img class="cutout" loading="lazy" src="assets/menu/tarte-citron.webp" alt=""></span><span class="menu-choice-name">Tartelette citron meringuée</span>
+            </button>
+          </article>
+        </div>
+        <p class="empty" id="empty" role="status" hidden>Aucune catégorie ne correspond à votre recherche.</p>
+      </section>
+      <div class="lower">
+        <section class="panel discover-panel" id="decouvrir" aria-labelledby="discover-title">
+          <div class="discover-heading"><div><span class="eyebrow">Les moments du Comptoir</span><h2 id="discover-title">À découvrir</h2></div></div>
+          <div class="discover-grid">
+            <article class="discover-card" id="specialites"><span class="eyebrow">Sélection du Comptoir</span><h3>Spécialités &amp; offres</h3><p>Plats signatures, suggestions et offres spéciales seront présentés ici au fil des nouveautés.</p><div class="discover-actions"><a href="#menu">Explorer la carte</a><button class="share-button section-share" type="button" data-share-specialties aria-label="Partager les spécialités et offres"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Partager</span></button></div></article>
+            <article class="discover-card" id="evenements"><span class="eyebrow">Au rendez-vous</span><h3>Événements</h3><p>Les prochaines soirées et rencontres du restaurant seront annoncées dans cette section.</p><div class="discover-actions"><a href="#infos">Informations pratiques</a><button class="share-button section-share" type="button" data-share-events aria-label="Partager les événements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Partager</span></button></div></article>
+          </div>
+        </section>
+        <section class="panel" id="infos"><span class="eyebrow">Informations pratiques</span><h2>Bienvenue chez nous</h2><p>Les horaires, coordonnées et informations du restaurant seront ajoutés ici.</p><a href="#accueil">Retour en haut</a></section>
+      </div>
+      <footer class="footer"><span><span data-restaurant-name></span> · Nom provisoire</span><span>Menu de démonstration</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navigation mobile"><a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Accueil</a><a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>La carte</a><a href="#decouvrir"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8L6.7 19l1-5.5L3.4 9.3l6-.9z"/></svg>Découvrir</a><a href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>Infos</a></nav>
+  <dialog id="dialog"><button class="close" type="button" aria-label="Fermer">×</button><span class="eyebrow" id="dialog-category">Plat</span><h2 id="dialog-title"></h2><img id="dialog-image" class="dialog-image" src="" alt=""><p id="dialog-description"></p><p class="dialog-price" id="dialog-price"></p><section class="pizza-submenu" id="pizza-submenu" aria-label="Autres pizzas" hidden><h3>Nos autres pizzas</h3><p class="pizza-hint">Choisis une variété pour la voir en grand.</p><div class="pizza-options" id="pizza-options"></div></section><div class="dialog-actions"><button class="share-button" type="button" id="dialog-share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Partager ce plat</span></button><button class="ok" type="button">Compris</button></div></dialog>
+  <div class="share-status" id="share-status" role="status" aria-live="polite" hidden></div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/ScrollTrigger.min.js"></script>
+  <script>
+    const RESTAURANT_NAME = 'Le Comptoir';
+    document.title = `${RESTAURANT_NAME} — La carte`;
+    document.querySelectorAll('[data-restaurant-name]').forEach(element => element.textContent = RESTAURANT_NAME);
+    const tabs = [...document.querySelectorAll('.tab')];
+    const cards = [...document.querySelectorAll('.card')];
+    const search = document.querySelector('#search');
+    const empty = document.querySelector('#empty');
+    const shareStatus = document.querySelector('#share-status');
+    const dialogShare = document.querySelector('#dialog-share');
+    let activeSharePayload = null;
+    let shareStatusTimer;
+    function announceShare(message){
+      shareStatus.textContent = message;
+      shareStatus.hidden = false;
+      clearTimeout(shareStatusTimer);
+      shareStatusTimer = setTimeout(() => { shareStatus.hidden = true; }, 3500);
+    }
+    async function copyShareText(value){
+      if(navigator.clipboard?.writeText) return navigator.clipboard.writeText(value);
+      const field = document.createElement('textarea');
+      field.value = value; field.setAttribute('readonly','');
+      field.style.position = 'fixed'; field.style.opacity = '0';
+      document.body.append(field); field.select();
+      const copied = document.execCommand('copy'); field.remove();
+      if(!copied) throw new Error('copy unavailable');
+    }
+    async function shareContent(payload){
+      const data = {...payload, url:payload.url || new URL('#menu',location.href).href};
+      try{
+        if(navigator.share){ await navigator.share(data); announceShare('Merci pour le partage !'); return; }
+      }catch(error){ if(error.name === 'AbortError') return; }
+      try{
+        await copyShareText(`${data.title}\n${data.text}\n${data.url}`);
+        announceShare('Le lien a été copié, prêt à être partagé.');
+      }catch{ announceShare('Le partage n’est pas disponible sur cet appareil.'); }
+    }
+    function createShareButton(label, ariaLabel, className='share-button'){
+      const button = document.createElement('button'); button.type = 'button'; button.className = className; button.setAttribute('aria-label',ariaLabel);
+      const icon = document.createElementNS('http://www.w3.org/2000/svg','svg'); icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('aria-hidden','true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path'); path.setAttribute('d','M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2');
+      icon.append(path);
+      for(const [cx,cy] of [[18,5],[6,12],[18,19]]){ const circle=document.createElementNS('http://www.w3.org/2000/svg','circle'); circle.setAttribute('cx',cx); circle.setAttribute('cy',cy); circle.setAttribute('r',3); icon.append(circle); }
+      const text=document.createElement('span'); text.textContent=label; button.append(icon,text);
+      return button;
+    }
+    const likedDishes = new Set(JSON.parse(localStorage.getItem('le-comptoir-liked-dishes') || '[]'));
+    function createLikeButton(title, slug){
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'share-button card-like';
+      const liked = likedDishes.has(slug); button.setAttribute('aria-pressed',String(liked));
+      button.setAttribute('aria-label',`${liked ? 'Retirer le J’aime de' : 'Aimer'} ${title}`);
+      const icon = document.createElementNS('http://www.w3.org/2000/svg','svg'); icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('aria-hidden','true');
+      const heart = document.createElementNS('http://www.w3.org/2000/svg','path'); heart.setAttribute('d','M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z'); icon.append(heart);
+      const label = document.createElement('span'); label.textContent = liked ? 'Aimé' : 'J’aime'; button.append(icon,label);
+      button.addEventListener('click',() => {
+        const nextLiked = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed',String(nextLiked)); button.setAttribute('aria-label',`${nextLiked ? 'Retirer le J’aime de' : 'Aimer'} ${title}`); label.textContent = nextLiked ? 'Aimé' : 'J’aime';
+        if(nextLiked) likedDishes.add(slug); else likedDishes.delete(slug);
+        localStorage.setItem('le-comptoir-liked-dishes',JSON.stringify([...likedDishes]));
+      });
+      return button;
+    }
+    const dayShare = document.querySelector('[data-share-day]');
+    const dayActions = document.createElement('div'); dayActions.className = 'day-actions';
+    dayShare.before(dayActions); dayActions.append(dayShare,createLikeButton('Le plat du jour','plat-du-jour'));
+    cards.forEach(card => {
+      const choice = card.querySelector('.menu-choice');
+      const slug = choice.dataset.title.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      card.id = `plat-${slug}`;
+      const actions = document.createElement('div'); actions.className = 'card-actions';
+      const button = createShareButton('Partager',`Partager ${choice.dataset.title}`,'share-button card-share');
+      button.addEventListener('click',() => shareContent({
+        title:`${choice.dataset.title} — ${RESTAURANT_NAME}`,
+        text:`${choice.dataset.description} Prix indicatif : ${choice.dataset.price} Gdes.`,
+        url:new URL(`#${card.id}`,location.href).href
+      }));
+      actions.append(createLikeButton(choice.dataset.title,slug),button); card.append(actions);
+    });
+    document.querySelector('[data-share-page]').addEventListener('click',() => shareContent({
+      title:`La carte du ${RESTAURANT_NAME}`,
+      text:'Découvre les plats et les douceurs du Comptoir.',
+      url:new URL('#menu',location.href).href
+    }));
+    document.querySelector('[data-share-day]').addEventListener('click',() => shareContent({
+      title:`Le plat du jour — ${RESTAURANT_NAME}`,
+      text:'Découvre le burger du jour et la carte du Comptoir.',
+      url:new URL('#plat-du-jour',location.href).href
+    }));
+    document.querySelector('[data-share-specialties]').addEventListener('click',() => shareContent({
+      title:`Spécialités & offres — ${RESTAURANT_NAME}`,
+      text:'Découvre les spécialités et offres du Comptoir.',
+      url:new URL('#specialites',location.href).href
+    }));
+    document.querySelector('[data-share-events]').addEventListener('click',() => shareContent({
+      title:`Événements — ${RESTAURANT_NAME}`,
+      text:'Retrouve les prochains rendez-vous du Comptoir.',
+      url:new URL('#evenements',location.href).href
+    }));
+    let selected = 'tout';
+    function updateCards(){
+      let count = 0;
+      const query = search.value.trim().toLocaleLowerCase('fr');
+      cards.forEach(card => {
+        const visible = (selected === 'tout' || card.dataset.category === selected) && card.dataset.name.includes(query);
+        card.hidden = !visible;
+        if(visible) count++;
+      });
+      empty.hidden = count !== 0;
+    }
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      selected = tab.dataset.filter;
+      tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
+      updateCards();
+    }));
+    search.addEventListener('input', updateCards);
+    const dialog = document.querySelector('#dialog');
+    const pizzaVariants = [
+      {name:'Pepperoni', price:'850', description:'Sauce tomate, fromage et pepperoni.', image:'assets/menu/pizza-cutout.png'},
+      {name:'Quatre fromages', price:'950', description:'Mélange de quatre fromages fondants.', image:'assets/menu/pizza-quatre-fromages.png'},
+      {name:'Hawaïenne', price:'900', description:'Jambon et ananas sur une base tomate et fromage.', image:'assets/menu/pizza-hawaienne.png'},
+      {name:'Poulet BBQ', price:'900', description:'Poulet grillé, fromage et sauce barbecue.', image:'assets/menu/pizza-poulet-bbq.png'},
+      {name:'Pizza viande', price:'1 000', description:'Pizza garnie de viandes et de fromage.', image:'assets/menu/pizza-viande.png'},
+      {name:'Pizza aux légumes', price:'800', description:'Légumes, sauce tomate et fromage.', image:'assets/menu/pizza-legumes.png'}
+    ];
+    const pizzaSubmenu = document.querySelector('#pizza-submenu');
+    const pizzaOptions = document.querySelector('#pizza-options');
+    pizzaVariants.forEach((variant, index) => {
+      const option = document.createElement('button');
+      option.type = 'button'; option.className = 'pizza-option'; option.setAttribute('aria-pressed', String(index === 0));
+      const thumbnail = document.createElement('img'); thumbnail.className = 'pizza-option-image'; thumbnail.src = variant.image; thumbnail.alt = '';
+      const label = document.createElement('span'); label.className = 'pizza-option-name'; label.textContent = variant.name;
+      const price = document.createElement('strong'); price.textContent = `${variant.price} Gdes`;
+      option.append(thumbnail, label, price);
+      option.addEventListener('click', () => {
+        document.querySelector('#dialog-title').textContent = `Pizza ${variant.name}`;
+        document.querySelector('#dialog-description').textContent = variant.description;
+        document.querySelector('#dialog-price').textContent = `Prix indicatif · ${variant.price} Gdes`;
+        activeSharePayload = {title:`Pizza ${variant.name} — ${RESTAURANT_NAME}`, text:`${variant.description} Prix indicatif : ${variant.price} Gdes.`, url:new URL('#plat-pizza-au-pepperoni',location.href).href};
+        dialogShare.querySelector('span').textContent = 'Partager cette pizza';
+        pizzaOptions.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
+        const dialogImage = document.querySelector('#dialog-image');
+        dialogImage.hidden = false; dialogImage.src = variant.image; dialogImage.alt = `Pizza ${variant.name}`;
+      });
+      pizzaOptions.append(option);
+    });
+    document.querySelectorAll('.menu-choice').forEach(button => button.addEventListener('click', () => {
+      document.querySelector('#dialog-title').textContent = button.dataset.title;
+      document.querySelector('#dialog-category').textContent = button.dataset.categoryLabel;
+      document.querySelector('#dialog-description').textContent = button.dataset.description;
+      document.querySelector('#dialog-price').textContent = `Prix indicatif · ${button.dataset.price} Gdes`;
+      const dialogImage = document.querySelector('#dialog-image');
+      dialogImage.src = button.dataset.image;
+      dialogImage.alt = button.dataset.title;
+      dialogImage.hidden = false;
+      activeSharePayload = {title:`${button.dataset.title} — ${RESTAURANT_NAME}`, text:`${button.dataset.description} Prix indicatif : ${button.dataset.price} Gdes.`, url:new URL(`#${button.closest('.card').id}`,location.href).href};
+      dialogShare.querySelector('span').textContent = button.dataset.pizza === 'true' ? 'Partager cette pizza' : 'Partager ce plat';
+      pizzaSubmenu.hidden = button.dataset.pizza !== 'true';
+      if (button.dataset.pizza === 'true') {
+        pizzaOptions.querySelectorAll('button').forEach((item, index) => item.setAttribute('aria-pressed', String(index === 0)));
+      }
+      dialog.showModal();
+    }));
+    dialogShare.addEventListener('click',() => { if(activeSharePayload) shareContent(activeSharePayload); });
+    document.querySelector('.close').addEventListener('click', () => dialog.close());
+    document.querySelector('.ok').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if(event.target === dialog) dialog.close(); });
+  </script>
+  <script src="assets/burger-assembly.js"></script>
+</body>
+</html>

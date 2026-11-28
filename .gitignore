@@ -1,6 +1,7 @@
 # Dépendances et fichiers locaux
 node_modules/
 .vercel/
+.playwright-cli/
 .env
 .env.*
 !.env.example
@@ -12,3 +13,13 @@ Thumbs.db
 assets/assembled-dish-transparent.webm
 assets/assembled-dish-transparent-poster.webp
 assets/assembled-dish-transparent.webp
+
+# Sources PNG remplacees par les variantes WebP optimisées
+assets/menu/golden-catch-cutout.png
+assets/menu/pizza-cutout.png
+assets/menu/pizza-hawaienne.png
+assets/menu/pizza-legumes.png
+assets/menu/pizza-poulet-bbq.png
+assets/menu/pizza-quatre-fromages.png
+assets/menu/pizza-viande.png
+assets/menu/rice-fattah-cutout.png
